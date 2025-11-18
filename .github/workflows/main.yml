@@ -1,0 +1,23 @@
+name: Comprobar archivo requerido
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  check-required-file:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar que existe Dockerfile
+        run: |
+          if [ ! -f "Dockerfile" ]; then
+            echo "ERROR: No se encontró el archivo Dockerfile en la raíz del proyecto."
+            exit 1
+          else
+            echo "OK: Dockerfile encontrado."
+          fi
